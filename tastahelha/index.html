@@ -468,8 +468,8 @@ addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>40),{passive:
 document.getElementById('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement,open=!g.classList.contains('open');document.querySelectorAll('.goal').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(open){g.classList.add('open');b.setAttribute('aria-expanded','true')}});
 
 /* episode journey */
-const J=[["الافتتاحية", "مقدمة تعريفية بالمنشأة وطبيعة عملها."], ["لقاء القيادة", "حوار مع مدير المنشأة حول الرؤية والأهداف والخدمات."], ["رحلة المستفيد", "استعراض تجربة المستفيد ومراحل حصوله على الخدمة."], ["خلف الكواليس", "لقاء مع أحد الموظفين للتعريف بدوره وجهوده في تقديم الخدمة."], ["صوت المستفيد", "عرض تجربة أو انطباع أحد المستفيدين عن الخدمة."], ["لحظة التميز", "تكريم الموظف المثالي وتسليط الضوء على إنجازه."], ["الختام", "رسالة المنشأة ورؤيتها المستقبلية وتطلعاتها لتطوير تجربة المستفيد."]];
-const tcs=['00:00','01:30','04:10','07:20','10:05','12:40','15:30'];
+const J=[["الافتتاحية", "مقدمة تعريفية بالمنشأة وطبيعة عملها."], ["لقاء القيادة", "حوار مع مدير المنشأة حول الرؤية والأهداف والخدمات."], ["رحلة المستفيد", "استعراض تجربة المستفيد ومراحل حصوله على الخدمة."], ["لقطات عامة", "لقطات عامة من داخل المنشأة وبيئة العمل وفريقها."], ["خطة التكريم ولحظة المستفيد", "عرض تجربة أو انطباع أحد المستفيدين عن الخدمة، وتكريم الموظف المثالي وتسليط الضوء على إنجازه."], ["الختام", "رسالة المنشأة ورؤيتها المستقبلية وتطلعاتها لتطوير تجربة المستفيد."]];
+const tcs=['00:00','01:30','04:10','07:20','10:30','15:30'];
 const steps=document.getElementById('steps');
 steps.innerHTML=J.map(([h,p],i)=>`<article class="glass step rv" data-i="${i}"><span class="tcode">${tcs[i]}</span><div><h3>${String(i+1).padStart(2,'0')} · ${h}</h3><p>${p}</p></div></article>`).join('');
 steps.querySelectorAll('.rv').forEach(el=>io.observe(el));
