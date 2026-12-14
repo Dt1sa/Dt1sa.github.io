@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#813390">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alyamama:wght@700;800;900&family=Cairo:wght@300;400;600;700;800;900;1000&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900;1000&display=swap" rel="stylesheet">
 <style>
 /* VOICE: إعلامي واثق ودافئ: «أنت تستاهلها»
    IDEA: الاستوديو. الشريط الضوئي البنفسجي في ملفهم هو «بقعة ضوء» تسلَّط على المنشأة
@@ -35,13 +35,7 @@ main{position:relative;z-index:2}
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);padding-top:max(14px,env(safe-area-inset-top));transition:background .3s}
 .bar.solid{background:#12061ad9;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px}
-.lg{display:inline-flex;flex-direction:column;align-items:center;font-family:Alyamama,Cairo,sans-serif;color:#fff!important;line-height:1}
-.lg b{font-weight:800;font-size:1em;letter-spacing:0;word-spacing:0}
-.lg small{display:flex;align-items:center;gap:.5em;width:100%;font-weight:700;font-size:.24em;letter-spacing:.12em;direction:ltr;margin-top:.12em}
-.lg small::before,.lg small::after{content:"";flex:1;height:1px;background:currentColor;opacity:.8}
-.brand .lg{font-size:24px}
-.hero h1 .lg{font-size:clamp(84px,19vw,220px)}
-.contact h2.logo2 .lg{font-size:clamp(60px,12vw,130px)}
+.brand img{height:30px;width:auto;display:block}
 .brand i{width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 4px #ff4d6d33;animation:rec 1.6s infinite}
 @keyframes rec{50%{opacity:.3}}
 .cta{height:44px;padding:0 20px;border-radius:30px;border:0;background:var(--w);color:var(--k);font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .3s}
@@ -72,7 +66,8 @@ h2.t span{color:var(--l)}
 @keyframes sweep{0%,100%{transform:translateX(-50%) rotate(-7deg)}50%{transform:translateX(-50%) rotate(7deg)}}
 .onair{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px;font-size:12px;direction:ltr;padding:6px 16px;border-radius:6px;border:1.5px solid #ff4d6d;color:#ff8fa3;box-shadow:0 0 30px #ff4d6d40,inset 0 0 12px #ff4d6d30}
 .onair i{width:8px;height:8px;border-radius:50%;background:#ff4d6d;animation:rec 1.2s infinite}
-.hero h1{margin:26px auto 10px;filter:drop-shadow(0 18px 50px #b84fd666)}
+.hero h1{margin:26px auto 4px;width:min(78vw,620px);filter:drop-shadow(0 18px 50px #b84fd666)}
+.hero h1 img{display:block;width:100%;height:auto}
 
 .hero h1{clip-path:inset(0 0 0 100%);animation:wipe 1.3s .2s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes wipe{to{clip-path:inset(-20% -5% -20% -5%)}}
@@ -210,7 +205,8 @@ h2.t span{color:var(--l)}
 
 /* 11 contact */
 .contact{text-align:center;justify-content:center;overflow:hidden}
-.contact h2.logo2{margin:14px auto 18px}
+.contact h2.logo2{width:min(70vw,420px);margin:14px auto 18px}
+.contact h2.logo2 img{display:block;width:100%;height:auto}
 .mail{display:inline-block;margin:10px 0 26px;font-size:clamp(20px,3.4vw,34px);font-weight:900;direction:ltr;text-decoration:none;border-bottom:2px solid var(--l);padding-bottom:4px}
 .phone{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:-8px 0 28px;font-weight:700}
 .phone span{color:var(--l2)}
@@ -253,7 +249,7 @@ h2.t span{color:var(--l)}
 <div class="grain" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
-  <a class="brand" href="#s1" aria-label="تستاهلها"><i aria-hidden="true"></i><span class="lg" aria-label="تستاهلها TASTAHILHA"><b>تستاهلها</b><small>TASTAHILHA</small></span></a>
+  <a class="brand" href="#s1" aria-label="تستاهلها"><i aria-hidden="true"></i><img src="img/logo-white.svg" alt="تستاهلها"></a>
   <a class="cta" href="#s10">سجّل منشأتك</a>
 </header>
 <nav class="counter" id="counter" aria-label="المشاهد"></nav>
@@ -266,7 +262,7 @@ h2.t span{color:var(--l)}
   <div class="beam" aria-hidden="true"></div>
   <div class="w" style="position:relative">
     <span class="onair"><i></i>ON AIR</span>
-    <h1 id="ttl"><span class="lg" aria-label="تستاهلها TASTAHILHA"><b>تستاهلها</b><small>TASTAHILHA</small></span></h1>
+    <h1 id="ttl"><img src="img/logo-white.svg" alt="تستاهلها TASTAHILHA"></h1>
     <p class="sub">تستاهلها .. أنت تستاهلها</p>
     <span class="chip">الملف التعريفي للمستفيدين</span>
     <div class="btns"><a class="cta" href="#s10">سجّل منشأتك في البرنامج</a><a class="cta ghost" href="#s8">شوف رحلة الحلقة</a></div>
@@ -431,7 +427,7 @@ h2.t span{color:var(--l)}
 <section class="scene contact" id="s11" data-band="0">
   <div class="w">
     <span class="tag rv">تواصل معنا</span>
-    <h2 class="t rv d1 logo2"><span class="lg" aria-label="تستاهلها TASTAHILHA"><b>تستاهلها</b><small>TASTAHILHA</small></span></h2>
+    <h2 class="t rv d1 logo2"><img src="img/logo-white.svg" alt="تستاهلها"></h2>
     <p class="lead rv d2" style="margin:0 auto">تستاهلها .. أنت تستاهلها</p>
     <a class="mail rv d3" href="mailto:info@pr4dt1.com">INFO@PR4DT1.COM</a>
     <div class="phone rv d3"><span>للتواصل</span><a class="ic call" href="tel:+966573520200" aria-label="اتصال"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><a class="ic wa" href="https://wa.me/966573520200" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a></div>
