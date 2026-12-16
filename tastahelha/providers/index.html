@@ -405,7 +405,7 @@ table.cmp{width:100%;min-width:620px;border-collapse:collapse;background:#35104a
   </div>
   <form class="glass form rv" id="form" novalidate>
     <h3>نموذج تسجيل مزود خدمة / راعٍ</h3>
-    <p>عبّ البيانات، وبيوصلنا طلبك على البريد مباشرة.</p>
+    <p>عبّ البيانات واضغط إرسال، ويوصلنا طلبك مباشرة.</p>
     <div class="f"><label for="org">اسم المنشأة</label><input id="org" name="org" required autocomplete="organization"></div>
     <div class="f"><label for="city">المدينة</label><input id="city" name="city" required></div>
     <div class="f full"><label>المسار</label><div class="seg" id="segtrack"></div></div>
@@ -420,6 +420,7 @@ table.cmp{width:100%;min-width:620px;border-collapse:collapse;background:#35104a
     <div class="f"><label for="ph">الجوال</label><input id="ph" name="ph" type="tel" inputmode="tel" required autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></div>
     <div class="f full"><label for="em">البريد الإلكتروني</label><input id="em" name="em" type="email" autocomplete="email" dir="ltr"></div>
     <div class="f full"><label for="ab">نبذة عن المنشأة والخدمة التي تقدمونها</label><textarea id="ab" name="ab"></textarea></div>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <button class="cta" type="submit">أرسل طلب الرعاية</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
@@ -467,9 +468,14 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const v=n=>(form.elements[n].value||'').trim();
  const need=['org','city','nm','ph'].filter(n=>!v(n));
  if(need.length){ok.style.display='block';ok.textContent='عبّ الحقول: اسم المنشأة، المدينة، اسم المسؤول، والجوال.';form.elements[need[0]].focus();return}
- const body=`اسم المنشأة: ${v('org')}\nالمدينة: ${v('city')}\nالمسار: ${form.querySelector('[name=track]:checked').value}\nمستوى الرعاية: ${form.querySelector('[name=tier]:checked').value}\nاسم المسؤول: ${v('nm')}\nالجوال: ${v('ph')}\nالبريد: ${v('em')}\n\nنبذة:\n${v('ab')}`;
- location.href='mailto:info@pr4dt1.com?subject='+encodeURIComponent('طلب رعاية · تستاهلها · '+v('org'))+'&body='+encodeURIComponent(body);
- ok.style.display='block';ok.textContent='تم تجهيز طلبك في البريد. اضغط «إرسال» من تطبيق البريد.';
+ if(form.elements._honey&&form.elements._honey.value)return;
+ const btn=form.querySelector('button[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='جاري الإرسال…';
+ const data={'اسم المنشأة':v('org'),'المدينة':v('city'),'المسار':form.querySelector('[name=track]:checked').value,'مستوى الرعاية':form.querySelector('[name=tier]:checked').value,'اسم المسؤول':v('nm'),'الجوال':v('ph'),'البريد':v('em'),'نبذة':v('ab'),_subject:'طلب رعاية · تستاهلها · '+v('org'),_template:'table',_captcha:'false'};
+ if(v('em'))data._replyto=v('em');
+ fetch('https://formsubmit.co/ajax/info@pr4dt1.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(r=>r.json()).then(j=>{if(j.success==='false'||j.success===false)throw 0;form.reset();ok.style.display='block';ok.textContent='تم استلام طلبك بنجاح ✓ وبنتواصل معك قريبًا.';})
+  .catch(()=>{ok.style.display='block';ok.textContent='صار خلل في الإرسال، حاول مرة ثانية أو تواصل معنا على الواتساب.';})
+  .finally(()=>{btn.disabled=false;btn.textContent=old});
 });
 }
 </script>
