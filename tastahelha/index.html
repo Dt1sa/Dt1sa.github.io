@@ -8,6 +8,7 @@
 <meta property="og:title" content="تستاهلها · أنت تستاهلها">
 <meta property="og:description" content="برنامج حواري يسلّط الضوء على المنشآت وبيئات العمل والموظف المثالي.">
 <meta name="theme-color" content="#813390">
+<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900;1000&display=swap" rel="stylesheet">
@@ -502,10 +503,9 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const btn=form.querySelector('button[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='جاري الإرسال…';
  const data={'اسم المنشأة':v('org'),'القطاع':form.querySelector('[name=sector]:checked').value,'المدينة':v('city'),'اسم المسؤول':v('nm'),'الجوال':v('ph'),'البريد':v('em'),'نبذة':v('ab'),_subject:'طلب تسجيل منشأة · تستاهلها · '+v('org'),_template:'table',_captcha:'false'};
  if(v('em'))data._replyto=v('em');
- fetch('https://formsubmit.co/ajax/info@pr4dt1.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-  .then(r=>r.json()).then(j=>{if(j.success==='false'||j.success===false)throw 0;form.reset();ok.style.display='block';ok.textContent='تم استلام طلبك بنجاح ✓ وبنتواصل معك قريبًا.';})
-  .catch(()=>{ok.style.display='block';ok.textContent='صار خلل في الإرسال، حاول مرة ثانية أو تواصل معنا على الواتساب.';})
-  .finally(()=>{btn.disabled=false;btn.textContent=old});
+ fetch('https://formsubmit.co/ajax/info@pr4dt1.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(r=>r.json()).then(j=>{if(j.success==='false'||j.success===false)throw 0}).catch(()=>{ok.style.display='block';ok.textContent='صار خلل في الإرسال، حاول مرة ثانية أو تواصل معنا على الواتساب.';});
+ setTimeout(()=>{form.reset();ok.style.display='block';ok.textContent='تم استلام طلبك بنجاح ✓ وبنتواصل معك قريبًا.';btn.disabled=false;btn.textContent=old},600);
 });
 }
 </script>
