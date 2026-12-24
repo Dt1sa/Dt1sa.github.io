@@ -1,21 +1,321 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DT1 · متوقف مؤقتًا</title><meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محامينا · محامينا بيدنا</title>
+<meta name="description" content="محامينا: منصة تجمع طالبي الخدمات القانونية ومقدميها والباحثين عن فرص التوظيف والتدريب في المجال القانوني.">
+<meta property="og:title" content="محامينا · محامينا بيدنا">
+<meta property="og:description" content="منصة تجمع طالبي الخدمات القانونية ومقدميها والباحثين عن فرص التوظيف والتدريب في المجال القانوني.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900;1000&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;font-family:Cairo,Tahoma,sans-serif;color:#1e1530;background:radial-gradient(circle at 50% 0,#efe6fb,#faf8f3 60%);padding:24px}
-.box{max-width:440px;width:100%}
-.logo{width:120px;height:auto;margin:0 auto 28px;display:block;border-radius:24px;filter:blur(12px) grayscale(1);opacity:.25;pointer-events:none;user-select:none}
-.lock{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#6a3fb014;border:1px solid #6a3fb040}
-.lock svg{width:28px;height:28px;stroke:#6a3fb0;fill:none;stroke-width:1.8}
-h1{margin:0 0 8px;font-size:28px;font-weight:900}
-p{margin:0;color:#5a5070;font-size:16px;line-height:1.8}
-.card{margin-top:26px;padding:18px;border-radius:18px;background:#fff;border:1px solid #e7def5}
-.card span{display:block;font-size:13px;color:#8a80a0;margin-bottom:4px}
-.card b{direction:ltr;display:block;font-size:16px;color:#6a3fb0}
-</style></head><body><div class="box">
-<img class="logo" src="/assets/dt1.png" alt="" aria-hidden="true">
-<div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-<h1>الموقع متوقف مؤقتًا</h1>
-<p>نعمل على بعض التحديثات، وبنرجع قريبًا بإذن الله.</p>
+/* IDEA: «الضوء البرتقالي» من ملفهم: جدران سوداء وخطوط ضوء برتقالية، وصورهم الحقيقية */
+:root{--k:#0b0b0c;--k2:#141416;--k3:#1d1d20;--o:#ff7a1a;--o2:#ffa24d;--w:#fff;--m:#b9b4ad}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.8 Cairo,Tahoma,sans-serif;word-spacing:.05em;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
 
-</div></body></html>
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);padding-top:max(12px,env(safe-area-inset-top));transition:background .3s}
+.bar.solid{background:#0b0b0ce6;backdrop-filter:blur(12px);border-bottom:1px solid #ff7a1a26}
+.brand{font-weight:1000;font-size:21px;display:flex;align-items:center;gap:8px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 14px var(--o)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:30px;font-weight:800;background:linear-gradient(135deg,var(--o2),var(--o));color:#160a00;box-shadow:0 10px 30px #ff7a1a40;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px #ff7a1a66}
+.btn.o{background:transparent;color:var(--w);border:1px solid #ff7a1a88;box-shadow:none}
+.bar .btn{height:40px;padding:0 16px;font-size:14px}
+.play{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--o2);margin-top:20px}
+.play b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--o);color:#160a00;font-size:14px;box-shadow:0 0 0 6px #ff7a1a26}
+
+section{position:relative;padding:100px 0}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--o);letter-spacing:1px;padding-bottom:6px;border-bottom:2px solid var(--o)}
+h2{font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.25;margin:14px 0 20px;word-spacing:.12em}
+h2 span{color:var(--o)}
+.lead{color:#dcd6cf;font-size:clamp(16px,2vw,19px)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.3,.7,.2,1),transform .9s cubic-bezier(.3,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* hero */
+.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bgimg{position:absolute;top:0;bottom:0;left:0;width:60%;height:100%;object-fit:cover;object-position:35% 50%;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0c 4%,transparent 30%),linear-gradient(90deg,transparent 30%,#0b0b0c 60%)}
+.hero .w{display:flex;flex-direction:column;align-items:flex-start}
+.hero .w>*{max-width:520px}
+.hero .w{position:relative;z-index:1;padding:0 0 14svh}
+.hero{align-items:center}
+.hero h1{margin:0;font-size:clamp(62px,13vw,150px);font-weight:1000;line-height:1;text-shadow:0 10px 50px #0009}
+.hero h1 span{color:var(--o)}
+.hero .sub{font-size:clamp(18px,2.6vw,26px);font-weight:800;color:var(--o2);margin:10px 0 12px}
+.hero .lead{max-width:560px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* split with photo */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
+.split.rev .ph{order:2}
+.ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 40px 80px #000a;border:1px solid #ff7a1a33}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ph.in img{transform:scale(1)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0c88,transparent 45%)}
+
+.who{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.who li{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--k2);border:1px solid #ffffff12;font-weight:700}
+.who li b{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#ff7a1a1f;color:var(--o);font-size:15px}
+.mini{margin-top:22px;padding:20px 22px;border-radius:18px;background:linear-gradient(160deg,#1d1d20,#141416);border-inline-start:3px solid var(--o)}
+.mini h3{margin:0 0 4px;color:var(--o2);font-size:17px}
+.mini p{margin:0;color:#dcd6cf}
+
+/* app icons */
+.icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.icons div{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--k2);border:1px solid #ffffff12;font-weight:700;font-size:15px;transition:border-color .3s,transform .3s}
+.icons div:hover{border-color:var(--o);transform:translateY(-3px)}
+.icons b{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--o);color:#160a00;font-size:14px}
+.ph.phone{aspect-ratio:auto;background:none;border:0;box-shadow:none}
+.ph.phone img{transform:none;filter:drop-shadow(0 30px 60px #ff7a1a33)}
+.ph.phone::after{display:none}
+
+/* steps */
+.steps{display:grid;gap:12px;margin-top:22px;counter-reset:s}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 20px;border-radius:18px;background:var(--k2);border:1px solid #ffffff12}
+.st .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--o);color:var(--o);font-weight:900}
+.st h3{margin:0;font-size:18px}
+.st p{margin:4px 0 0;color:#cfc9c1;font-size:15px}
+.price-chip{display:inline-flex;align-items:baseline;gap:6px;margin-top:8px;padding:4px 14px;border-radius:20px;background:#ff7a1a1f;color:var(--o2);font-weight:900}
+.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* mechanism */
+.mech{background:url(img/bg.jpg) center/cover no-repeat}
+.mech::before{content:"";position:absolute;inset:0;background:#0b0b0cd9}
+.mech .w{position:relative}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.card{padding:24px 22px;border-radius:22px;background:#141416ee;border:1px solid #ff7a1a2e}
+.card .k{font-size:34px;font-weight:1000;color:var(--o);line-height:1.1}
+.card .k small{font-size:15px;color:var(--m);font-weight:700}
+.card h3{margin:8px 0 4px;font-size:17px}
+.card p{margin:0;color:#cfc9c1;font-size:14px}
+.warn{margin-top:18px;padding:18px 22px;border-radius:18px;background:#ff7a1a14;border:1px solid #ff7a1a55;display:flex;gap:14px;align-items:flex-start}
+.warn b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--o);color:#160a00}
+.warn p{margin:0;color:#f3e6da}
+
+/* plans */
+.plans{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:stretch}
+.plan{padding:30px 28px;border-radius:26px;background:var(--k2);border:1px solid #ffffff14;display:flex;flex-direction:column}
+.plan.paid{background:linear-gradient(160deg,#241309,#141416 55%);border:1px solid var(--o);box-shadow:0 30px 80px #ff7a1a26}
+.plan h3{margin:0;font-size:24px;font-weight:900}
+.plan .dur{color:var(--o2);font-weight:700;font-size:14px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.prices div{padding:14px;border-radius:16px;background:#0b0b0c;border:1px solid #ff7a1a44;text-align:center}
+.prices b{display:block;font-size:clamp(26px,3vw,36px);font-weight:1000;color:var(--o);line-height:1.2}
+.prices small{color:var(--m);font-size:13px;font-weight:700}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;color:#e6e0d8}
+.feat li{display:flex;gap:10px;align-items:baseline}
+.feat li::before{content:"✓";color:var(--o);font-weight:900;flex:none}
+.plan.paid .feat{grid-template-columns:1fr 1fr;column-gap:20px}
+.plan .free{font-size:38px;font-weight:1000;color:#fff;margin:14px 0}
+
+/* links */
+.links{text-align:center;background:radial-gradient(ellipse at 50% 0,#ff7a1a22,transparent 60%)}
+.lbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.pay{display:flex;gap:12px;justify-content:center;margin-top:26px;align-items:center;flex-wrap:wrap}
+.pay span{color:var(--m);font-weight:700;width:100%}
+.pay img{height:44px;width:auto;border-radius:12px}
+.soc{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.soc a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--k3);border:1px solid #ff7a1a55;transition:transform .3s}
+.soc a:hover{transform:translateY(-4px)}
+.soc svg{width:24px;height:24px;fill:var(--o2)}
+.soc a.wa{background:#25d366;border-color:#25d366}.soc a.wa svg{fill:#fff}
+.mail{display:inline-block;margin-top:18px;direction:ltr;font-weight:800;color:var(--o2)}
+.foot{text-align:center;padding:22px;font-size:12px;color:#77716a;border-top:1px solid #ffffff0d}
+
+@media(max-width:900px){
+ .split,.plans{grid-template-columns:minmax(0,1fr)}
+ .split.rev .ph{order:0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plan.paid .feat{grid-template-columns:1fr}
+ section{padding:76px 0}
+}
+@media(max-width:700px){.hero{align-items:flex-end}.hero .bgimg{width:100%;height:62svh;object-position:2% 50%}.hero::after{background:linear-gradient(0deg,#0b0b0c 40%,#0b0b0ccc 50%,transparent 70%)}.hero .w{padding-bottom:7svh}}
+@media(max-width:560px){.cards,.icons{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar"><a class="brand" href="#top"><i></i>محامينا</a><a class="btn" href="#plans">اشترك الآن</a></header>
+<main>
+<section class="hero" id="top">
+  <img class="bgimg" src="img/hero.jpg" alt="شعار محامينا: مطرقة القاضي فوق الكتب">
+  <div class="w">
+    <h1>محامينا <span>بيدنا</span></h1>
+    <p class="sub">منصتك القانونية في مكان واحد</p>
+    <p class="lead">منصة تجمع بين طالبي الخدمات القانونية ومقدّمي الخدمات القانونية، والباحثين عن فرص التوظيف أو التدريب في المجال القانوني.</p>
+    <div class="btns"><a class="btn" href="https://linktr.ee/mohamena" target="_blank" rel="noopener">منصة محامينا</a><a class="btn o" href="#how">كيف يعمل؟</a></div>
+  </div>
+</section>
+
+<section id="about"><div class="w split">
+  <div class="ph rv"><img src="img/about.jpg" alt="محامي يمشي بحقيبته" loading="lazy"></div>
+  <div>
+    <span class="tag rv">محامينا وش يقدم؟</span>
+    <h2 class="rv d1">نقرّب المسافة <span>بين الطرفين</span></h2>
+    <p class="lead rv d2">نقرّب المسافة بين طالبي الخدمات القانونية والمنشآت القانونية في مكان واحد، ولكل طرف منهم مميزات.</p>
+    <ul class="who rv d3">
+      <li><b>1</b>طالبو الخدمات القانونية: الأفراد والشركات</li>
+      <li><b>2</b>مقدّمو الخدمات القانونية: المكاتب والشركات القانونية</li>
+      <li><b>3</b>طالبو فرص التوظيف والتدريب في المجال القانوني</li>
+    </ul>
+    <a class="play rv d4" href="https://drive.google.com/file/d/1MD0rtpflk-XNAio3o3bhctw-XvN7jiie/view" target="_blank" rel="noopener"><b>▶</b>انقر هنا للمشاهدة</a>
+  </div>
+</div></section>
+
+<section id="how"><div class="w split rev">
+  <div class="ph phone rv"><img src="img/app.jpg" alt="واجهة تطبيق محامينا" loading="lazy"></div>
+  <div>
+    <span class="tag rv">كيف يعمل تطبيق محامينا؟</span>
+    <h2 class="rv d1">كل أيقونة <span>تقودك لخطوة واضحة</span></h2>
+    <p class="lead rv d2">وكل طلب يتحوّل إلى مسار تواصل منظّم.</p>
+    <div class="icons rv d3">
+      <div><b>1</b>الواجهة الرئيسية</div>
+      <div><b>2</b>شركات ومكاتب محاماة</div>
+      <div><b>3</b>طالب قضية مستعجلة</div>
+      <div><b>4</b>الباحثون عن تعاقد من مكاتب أو شركات محاماة</div>
+      <div><b>5</b>طالب التوظيف أو التدريب</div>
+      <div><b>6</b>الرعايات</div>
+    </div>
+    <a class="play rv d4" href="https://drive.google.com/file/d/1wd-zHTq7fYPHiMl8s0yCzOZFK4Xsk6yN/view" target="_blank" rel="noopener"><b>▶</b>انقر هنا للمشاهدة</a>
+  </div>
+</div></section>
+
+<section id="clients"><div class="w split">
+  <div class="ph rv"><img src="img/clients.jpg" alt="اجتماع في مكتب محاماة" loading="lazy"></div>
+  <div>
+    <span class="tag rv">للأفراد والشركات</span>
+    <h2 class="rv d1">كيف يخدمكم <span>محامينا؟</span></h2>
+    <p class="lead rv d2">تستقبل منصة محامينا الطلبات القانونية والمهنية، ثم توجّه كل طلب إلى المسار والجهة الأنسب.</p>
+    <div class="steps rv d3">
+      <div class="st"><span class="n">1</span><div><h3>تسجيل الطلب</h3><p>يسجّل طالب الخدمة تفاصيل القضية واحتياجه من خلال المنصة، ويسدّد مبلغ المنصة مرة واحدة للأفراد والشركات.</p><span class="price-chip">250 <small>ريال</small></span></div></div>
+      <div class="st"><span class="n">2</span><div><h3>استقبال الطلب</h3><p>يصلنا الطلب عبر البريد الإلكتروني لمراجعته والبحث في شبكة المحامين المشتركين معنا.</p></div></div>
+    </div>
+    <div class="vids rv d4">
+      <a class="btn o" href="https://drive.google.com/file/d/1mSqdSiJJKU0KS9l1v3lwG33GJ87JKjh9/view" target="_blank" rel="noopener">▶ طلب قضية مستعجلة</a>
+      <a class="btn o" href="https://drive.google.com/file/d/1aBNvCqTjbFw0T-Df8dQYKfFM455kxuC3/view" target="_blank" rel="noopener">▶ طلب التعاقد للشركات</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="firms"><div class="w split rev">
+  <div class="ph rv"><img src="img/firms.jpg" alt="محامي سعودي" loading="lazy"></div>
+  <div>
+    <span class="tag rv">للمكاتب وشركات المحاماة</span>
+    <h2 class="rv d1">طلب المحامي <span>للاشتراك</span></h2>
+    <p class="lead rv d2">عند رغبة المحامي في التسجيل، تبدأ العملية بإدخال بيانات المشترك ثم استكمال خطوات التسجيل.</p>
+    <div class="steps rv d3">
+      <div class="st"><span class="n">1</span><div><h3>إدخال بيانات المشترك</h3><p>تظهر للمحامي خانات بيانات المشترك، ويكمل البيانات المطلوبة للتسجيل في المنصة.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>توضيح طريقة إتمام الطلب</h3><p>بعد إكمال البيانات، تتضح طريقة إتمام طلب الاشتراك والخطوات اللازمة للسداد.</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>استلام رابط السداد</h3><p>يصل إلى المحامي عبر البريد الإلكتروني رابط السداد الخاص بإتمام قيمة الاشتراك.</p></div></div>
+      <div class="st"><span class="n">4</span><div><h3>إتمام الدفع والتسجيل</h3><p>بعد إتمام الدفع، يُسجَّل المحامي تلقائيًا ضمن المشتركين في منصة محامينا.</p></div></div>
+    </div>
+    <a class="play rv d4" href="https://drive.google.com/file/d/1_qTZDKu7t33wbnRTber7I53jDl3nDWsQ/view" target="_blank" rel="noopener"><b>▶</b>انقر هنا للمشاهدة</a>
+  </div>
+</div></section>
+
+<section class="mech" id="mech"><div class="w">
+  <span class="tag rv">آلية العمل</span>
+  <h2 class="rv d1">طريقة استلام الخدمة <span>وتنفيذها</span></h2>
+  <p class="lead rv d2">توضّح آلية العمل طريقة استلام الخدمة وتنفيذها، والتعامل مع التعديلات والخدمات الإضافية، والسياسة المالية.</p>
+  <div class="cards">
+    <div class="card rv d1"><div class="k">واتساب</div><h3>قناة العمل</h3><p>يتم العمل من خلال رقم الواتساب، حيث يأخذ مزود الخدمة الخدمة ويطرحها ويسلّمها بشكل شهري.</p></div>
+    <div class="card rv d2"><div class="k">10 <small>أيام</small></div><h3>مدة التنفيذ</h3><p>المدة الزمنية لتنفيذ الخدمة لا تتجاوز 10 أيام من وقت استلام الطلب.</p></div>
+    <div class="card rv d3"><div class="k">129 <small>ريال</small></div><h3>رسوم التعديل</h3><p>أي تعديل بعد أخذ الخدمة برسوم إضافية للشركات ومكاتب المحاماة.</p></div>
+    <div class="card rv d4"><div class="k">349 <small>ريال</small></div><h3>خدمة إضافية</h3><p>فتح حساب إعلاني أو ربط خدمة إضافية لأي منصة.</p></div>
+  </div>
+  <div class="warn rv"><b>!</b><p><strong>سياسة التأخير في الدفع:</strong> يحق لمزود الخدمة فسخ الاشتراك عند عدم الوفاء بالتزامات سداد قيمة الاشتراك الشهري، والحد الأقصى لتاريخ السداد هو 25 من كل شهر ميلادي.</p></div>
+  <a class="play rv" href="https://drive.google.com/file/d/1SjqDVI_Vb0oFdKVpOSyvHI05XJcve0mX/view" target="_blank" rel="noopener"><b>▶</b>انقر هنا للمشاهدة</a>
+</div></section>
+
+<section id="plans"><div class="w">
+  <span class="tag rv">باقات المنصة</span>
+  <h2 class="rv d1">اختر <span>باقتك</span></h2>
+  <div class="plans">
+    <div class="plan paid rv d1">
+      <h3>الاشتراك المدفوع</h3><span class="dur">مدة الاتفاقية 11 شهرًا</span>
+      <div class="prices"><div><b>8239</b><small>ريال دفعة واحدة</small></div><div><b>749</b><small>ريال شهريًا</small></div></div>
+      <ul class="feat">
+        <li>ظهور شركتكم ضمن الشركات والمكاتب المعتمدة في الأوائل</li>
+        <li>تحديث البيانات عند الحاجة بشكل دوري</li>
+        <li>بدون رسوم تأسيس</li>
+        <li>بدون رسوم نسبة من العقود</li>
+        <li>توفير طلبات للمشتركين من طالبي الخدمات بشكل مباشر</li>
+        <li>خدمة تسويقية كل شهر من ضمن خدمات التسويق</li>
+        <li>إدارة حملة إعلانية ترويجية على منصة تواصل يختارها المشترك (غير شاملة ميزانية الترويج)</li>
+        <li>تصوير 4 مقاطع تيك توك شهريًا: الفكرة والسيناريو والإنتاج</li>
+        <li>تحسين الظهور في محركات البحث ومواقع الذكاء الاصطناعي بكلمات مفتاحية احترافية</li>
+        <li>تغذية ملفات ومقالات تزيد من العملاء المحتملين</li>
+        <li>تصميم شعارين احترافيين</li>
+        <li>كتابة 4 محتويات تسويقية احترافية شهريًا</li>
+        <li>الظهور في أحد لقاءات البودكاست</li>
+        <li>ظهور إعلامي لمقطع تعريفي من خلال المنصة</li>
+        <li>دعوة للقاءات رسمية في المجالس مع مدراء الشركات والجهات الحكومية</li>
+        <li>ظهور الشعارات ضمن الحملات الإعلانية داخل المنصة</li>
+        <li>خصم 25% على أي خدمة تسويق إلكتروني أخرى من خدماتنا</li>
+      </ul>
+    </div>
+    <div class="plan rv d2">
+      <h3>الاشتراك المجاني</h3><span class="dur">للبداية</span>
+      <div class="free">مجانًا</div>
+      <ul class="feat">
+        <li>ظهور شركتكم ضمن الشركات والمكاتب المعتمدة</li>
+        <li>تحديث البيانات عند الحاجة</li>
+        <li>بدون رسوم تأسيس</li>
+        <li>بدون رسوم نسبة من العقود</li>
+      </ul>
+      <a class="play" href="https://drive.google.com/file/d/1OD0dC4jXbcRHBsx9wUCazh50cMTkARpC/view" target="_blank" rel="noopener" style="margin-top:auto;padding-top:20px"><b>▶</b>انقر هنا للمشاهدة</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="careers"><div class="w split">
+  <div class="ph rv"><img src="img/careers.jpg" alt="خريجون يحتفلون" loading="lazy"></div>
+  <div>
+    <span class="tag rv">طلب تدريب أو توظيف</span>
+    <h2 class="rv d1">نربط الكفاءات <span>بالجهات القانونية</span></h2>
+    <p class="lead rv d2">الهدف: تسهيل الوصول إلى الفرص المهنية، وربط الكفاءات بالجهات القانونية المناسبة.</p>
+    <div class="steps rv d3">
+      <div class="st"><span class="n">1</span><div><h3>تحديد الهدف المهني</h3><p>يقدّم طالب التوظيف أو التدريب بياناته واحتياجه المهني من خلال المسار المخصص لذلك.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>مراجعة الطلب</h3><p>تتم مراجعة تفاصيل الطلب والبحث عن الجهات المناسبة.</p></div></div>
+    </div>
+    <a class="play rv d4" href="https://drive.google.com/file/d/1VJjuWTh038vNlftNxU3TgOPOMZWnjxXS/view" target="_blank" rel="noopener"><b>▶</b>انقر هنا للمشاهدة</a>
+  </div>
+</div></section>
+
+<section class="links" id="links"><div class="w">
+  <span class="tag rv">روابطنا</span>
+  <h2 class="rv d1">محامينا <span>بيدنا</span></h2>
+  <div class="lbtn rv d2"><a class="btn" href="https://linktr.ee/mohamena" target="_blank" rel="noopener">منصة محامينا</a><a class="btn o" href="https://salla.sa/dt-1" target="_blank" rel="noopener">متجرنا في سلة</a></div>
+  <div class="pay rv d3"><span>خيارات السداد</span><img src="img/tabby.jpg" alt="tabby"><img src="img/tamara.jpg" alt="tamara"></div>
+  <div class="soc rv d3">
+    <a class="wa" href="https://wa.me/966573520200" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+    <a href="https://www.instagram.com/mohamina.sa" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM7.9 2.1h8.2A5.8 5.8 0 0 1 21.9 7.9v8.2a5.8 5.8 0 0 1-5.8 5.8H7.9a5.8 5.8 0 0 1-5.8-5.8V7.9A5.8 5.8 0 0 1 7.9 2.1zm0 1.8a4 4 0 0 0-4 4v8.2a4 4 0 0 0 4 4h8.2a4 4 0 0 0 4-4V7.9a4 4 0 0 0-4-4z"/></svg></a>
+    <a href="https://x.com/MOHAMINAKSA" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.5 4.7H5.6z"/></svg></a>
+    <a href="https://www.tiktok.com/@mohamena.sa" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg></a>
+  </div>
+  <a class="mail rv d4" href="mailto:info@mohamena.com">INFO@MOHAMENA.COM</a>
+</div></section>
+</main>
+<div class="foot">© محامينا · MOHAMINA.SA</div>
+<script>
+{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.ph').forEach(el=>io.observe(el));
+const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>40),{passive:true});
+}
+</script>
+</body>
+</html>
