@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html data-page="golden" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الضمان الذهبي من DT1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0d33">
+<meta name="description" content="أكمل طلب الاشتراك في الضمان الذهبي من DT1 إلكترونياً.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<p class="notice" id="preview" hidden>نسخة معاينة: الطلبات المعبأة هنا لا تصل إلى الشركة.</p>
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 460" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d33"/><stop offset="1" stop-color="#57298f"/></linearGradient>
+      <linearGradient id="g-kt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cd0"/><stop offset=".48" stop-color="#5b2f98"/><stop offset=".52" stop-color="#3a1c6b"/><stop offset="1" stop-color="#2a1352"/></linearGradient>
+      <pattern id="p-w" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="5" fill="#ffb51f" opacity=".75"/><rect x="8" y="9" width="2.5" height="4" fill="#d9b8ff" opacity=".5"/></pattern>
+      <pattern id="p-h" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M0 8h10" stroke="#c9a2ff" stroke-width="1" opacity=".35"/></pattern>
+    </defs>
+    <path fill="url(#g-sky)" d="M0 0h1200v460H0z"/>
+    <g fill="#e9dcff"><circle cx="60" cy="60" r="1.6"/><circle cx="150" cy="120" r="1.1"/><circle cx="420" cy="50" r="1.5"/><circle cx="520" cy="130" r="1.1"/><circle cx="640" cy="40" r="1.3"/><circle cx="790" cy="90" r="1.6"/><circle cx="930" cy="36" r="1.1"/><circle cx="1090" cy="80" r="1.5"/></g>
+    <path fill="#6d3aad" d="M0 460V330h50v-40h46v55h50v-80h40v60h70v-30h70v45h60v75h80v-20h60v26h80v-34h60v28h90v-22h60v30h90v-26H1200V460z" opacity=".55"/>
+    <path fill="#7a46bd" d="M470 460l28-250 5-34 5 34 28 250z"/><circle cx="503" cy="232" r="9" fill="#ffb51f"/>
+    <path fill="url(#g-kt)" d="M226 460V130C226 82 238 46 252 28c4 64 18 104 40 104s36-40 40-104c14 18 26 54 26 102v330z"/>
+    <path fill="url(#p-h)" d="M226 460V150h132v310z"/>
+    <path fill="#ffb51f" d="M250 31h84v9h-84z"/>
+    <path fill="#2c1455" d="M0 460v-84h64v-52h56v70h52v-40h54v106zM358 460v-90h50v-46h46v66h70v-36h56v58h70v-86h50v78h80v-14h64v16h78v-26h52v20h76v-14h60v22H1200V460z"/>
+    <path fill="url(#p-w)" d="M8 384h50v76H8zM68 332h46v128H68zM364 378h40v82h-40zM412 332h38v128h-38zM526 362h48v98h-48z"/>
+  </svg>
+  <div class="wrap">
+    <div class="bar"><img src="../assets/img/logo-white.png" alt="DT1" width="116"><a href="#start" id="skip">ابدأ الاشتراك</a></div>
+    <div class="lead">
+      <h1>اشترك في الضمان الذهبي إلكترونياً</h1>
+      <p>أربع خطوات تكمل بها طلب اشتراكك في الضمان الذهبي من DT1، ويصل طلبك إلى فريق الشركة على هيئة اتفاقية جاهزة.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="start">
+  <noscript><p class="alert">يحتاج هذا النموذج إلى تفعيل JavaScript في المتصفح.</p></noscript>
+  <ol class="steps" id="steps">
+    <li><button type="button" data-go="0">الباقة</button></li>
+    <li><button type="button" data-go="1">البيانات</button></li>
+    <li><button type="button" data-go="2">السياسة</button></li>
+    <li><button type="button" data-go="3">المراجعة</button></li>
+  </ol>
+
+  <section data-step="0">
+    <h2 tabindex="-1">تفاصيل الباقة</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section data-step="1" hidden>
+    <h2 tabindex="-1">بيانات المستفيد</h2>
+    <p class="sub">تُكتب هذه البيانات في الاتفاقية كما تدخلها هنا. جميع الحقول مطلوبة.</p>
+    <form id="form" novalidate>
+      <div class="field wide"><label for="f-name">اسم المستفيد أو المنشأة</label><input id="f-name" name="name" autocomplete="organization" maxlength="150" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="field"><label for="f-cr" id="l-cr">رقم السجل التجاري</label><input id="f-cr" name="cr" inputmode="numeric" dir="ltr" maxlength="20" placeholder="10 أرقام" aria-describedby="e-cr"><p class="err" id="e-cr"></p></div>
+      <div class="field"><label for="f-rep">اسم الشخص المفوض</label><input id="f-rep" name="rep" autocomplete="name" maxlength="100" aria-describedby="e-rep"><p class="err" id="e-rep"></p></div>
+      <div class="field"><label for="f-mobile">رقم الجوال</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="25" placeholder="05xxxxxxxx" aria-describedby="e-mobile"><p class="err" id="e-mobile"></p></div>
+      <div class="field"><label for="f-email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" placeholder="name@example.com" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+      <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" hidden></button>
+    </form>
+  </section>
+
+  <section data-step="2" hidden>
+    <h2 tabindex="-1">سياسة الاشتراك والشروط والأحكام</h2>
+    <div class="policy" id="policy" tabindex="0" role="region" aria-label="نص سياسة الاشتراك"></div>
+    <label class="agree" for="agree"><input type="checkbox" id="agree" aria-describedby="e-agree"><span id="approval"></span></label>
+    <p class="err" id="e-agree"></p>
+  </section>
+
+  <section data-step="3" hidden>
+    <h2 tabindex="-1">راجع طلبك قبل الإرسال</h2>
+    <div class="review" id="review"></div>
+    <p class="alert" id="fail" role="alert" hidden></p>
+  </section>
+
+  <section data-step="4" hidden>
+    <div class="done" id="done"></div>
+  </section>
+
+  <nav class="actions" id="actions">
+    <button type="button" class="ghost" id="back">السابق</button>
+    <p class="picked" id="picked" aria-live="polite"></p>
+    <p class="err" id="e-nav" role="alert"></p>
+    <button type="button" class="main" id="next">التالي</button>
+  </nav>
+</main>
+
+<footer><div class="wrap"><img src="../assets/img/logo-white.png" alt="DT1" width="84"><p id="foot"></p></div></footer>
+<div id="print"></div>
+<script type="module" src="../assets/main.js"></script>
+</body>
+</html>
