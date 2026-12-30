@@ -182,9 +182,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;paddin
 }
 @media(max-width:940px){
   .hero{
-background-image:linear-gradient(to bottom,var(--night) 0%,var(--night) 40%,rgba(26,13,51,.45) 48%,rgba(26,13,51,0) 60%),url("img/riyadh-hero.png");  
-    background-size:100% 100%,auto 60%;
-    background-position:center,left bottom;
+    background-image:linear-gradient(to bottom,rgba(26,13,51,.91) 0%,rgba(26,13,51,.8) 38%,rgba(26,13,51,.25) 72%,rgba(26,13,51,.02) 100%),url("img/riyadh-hero.png");
+    background-size:100% 100%,cover;
+    background-position:center,left center;
   }
   .hero .wrap{padding-bottom:max(235px,40vw)}
 }
