@@ -51,17 +51,18 @@ function mountTurnstile() {
     }
   };
 
-  turnstileLoading = true;
+turnstileLoading = true;
 
-  if (window.turnstile) {
-    window.turnstile.ready(render);
-    return;
-  }
+if (window.turnstile) {
+  render();
+  return;
+}
 
-  const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  script.async = true;
-  script.onload = () => window.turnstile.ready(render);
+window.dt1TurnstileReady = render;
+
+const script = document.createElement('script');
+script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=dt1TurnstileReady';
+script.async = true;
   script.onerror = () => {
     turnstileLoading = false;
     script.remove();
