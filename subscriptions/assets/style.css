@@ -130,6 +130,35 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 footer{background:var(--night);color:#d8c9ef;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:28px}
 #print{display:none}
+@media(min-width:1200px){
+  main.wrap:has(> section[data-step="0"]:not([hidden])){
+    max-width:1720px;
+  }
+  #cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  #cards:has(> :nth-child(3):last-child){
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #cards:has(> :only-child){
+    grid-template-columns:1fr;
+  }
+  #cards > .card:only-child{
+    width:100%;
+    max-width:760px;
+    justify-self:center;
+  }
+  #cards:has(details[open]){
+    align-items:start;
+  }
+}
+
+@media(min-width:1600px){
+  #cards:has(> :nth-child(4)){
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
 @media(min-width:1400px){
   .hero{
     min-height:40vw;
