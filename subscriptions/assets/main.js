@@ -1,5 +1,5 @@
 import { FIELDS, agreementHtml, esc, fieldsFor, fullName, normalize, sectionsOf, summaryRows, validate } from './shared.js';
-import { ENDPOINT } from './config.js';
+import { ENDPOINT, TURNSTILE_SITE_KEY } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 const PREVIEW = !ENDPOINT; // بلا رابط استقبال في config.js تعمل الصفحة كمعاينة ولا ترسل
@@ -20,7 +20,56 @@ let step = 0;
 let pkgId = only;
 let agreed = false;
 let sending = false;
+let turnstileWidget = null;
+let turnstileLoading = false;
 
+function mountTurnstile() {
+  if (turnstileWidget !== null || turnstileLoading) return;
+
+  let box = $('turnstile-box');
+
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'turnstile-box';
+    box.style.margin = '16px 0';
+    $('review').after(box);
+  }
+
+  const render = () => {
+    try {
+      box.textContent = '';
+      turnstileWidget = window.turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'subscription',
+        language: 'ar',
+        size: box.clientWidth < 300 ? 'compact' : 'normal'
+      });
+    } catch {
+      box.textContent = 'تعذر تحميل التحقق الأمني.';
+    } finally {
+      turnstileLoading = false;
+    }
+  };
+
+  turnstileLoading = true;
+
+  if (window.turnstile) {
+    window.turnstile.ready(render);
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async = true;
+  script.onload = () => window.turnstile.ready(render);
+  script.onerror = () => {
+    turnstileLoading = false;
+    script.remove();
+    box.textContent = 'تعذر تحميل التحقق الأمني.';
+  };
+
+  document.head.appendChild(script);
+}
 const pkg = () => packages.find((p) => p.id === pkgId);
 const raw = () => Object.fromEntries(FIELDS.map((f) => [f.id, inputs[f.id].value]));
 
@@ -59,7 +108,10 @@ function show(to, focus = true) {
   $('picked').textContent = step < 3 && pkgId ? `${pkg().plan || pkg().name}، ${pkg().price} ريال` : '';
   if (step === 1) paintIdField();
   if (step === 2) paintPolicy();
-  if (step === 3) paintReview();
+  if (step === 3) {
+  paintReview();
+  mountTurnstile();
+}
   paintSteps();
   if (focus) {
     $('start').scrollIntoView();
@@ -151,7 +203,18 @@ async function send() {
   if (blocked !== undefined) return show(blocked);
   const data = normalize(raw());
   if (PREVIEW) return finish({ ref: 'DT1-PREVIEW', date: new Date().toISOString() }, data);
+let turnstileToken = '';
 
+if (turnstileWidget !== null) {
+  turnstileToken = window.turnstile.getResponse(turnstileWidget);
+}
+
+if (!turnstileToken) {
+  mountTurnstile();
+  $('fail').textContent = 'يرجى إكمال التحقق الأمني قبل إرسال الطلب.';
+  $('fail').hidden = false;
+  return;
+}
   sending = true;
   $('next').disabled = $('back').disabled = true;
   $('next').textContent = 'جارٍ إرسال الطلب…';
@@ -163,7 +226,7 @@ async function send() {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // يمنع طلب CORS المسبق الذي لا يدعمه Apps Script
-      body: JSON.stringify({ packageId: pkgId, data, agreed, website: $('f-website').value }),
+     body: JSON.stringify({ packageId: pkgId, data, agreed, website: $('f-website').value, turnstileToken }),
       signal: AbortSignal.timeout(60000),
     });
     result = await res.json();
@@ -176,13 +239,15 @@ async function send() {
   $('next').textContent = SEND;
   paintSteps();
   if (failure) {
+    try {
+  window.turnstile.reset(turnstileWidget);
+} catch {}
     $('fail').textContent = failure;
     $('fail').hidden = false;
     return;
   }
   finish(result, data);
 }
-
 function finish({ ref, date, duplicate }, data) {
   const doc = agreementHtml(content, { data, pkg: pkg(), ref, date: new Date(date), logo: asset('img/logo.png') });
   if (PREVIEW) {
