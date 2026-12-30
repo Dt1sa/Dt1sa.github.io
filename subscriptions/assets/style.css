@@ -155,8 +155,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;paddin
 }
 
 @media(min-width:1600px){
-  #cards:has(> :nth-child(4)){
-    grid-template-columns:repeat(4,minmax(0,1fr));
+  #cards:has(> :nth-child(6):last-child){
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
 @media(min-width:1400px){
