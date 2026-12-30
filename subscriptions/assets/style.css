@@ -130,7 +130,13 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 footer{background:var(--night);color:#d8c9ef;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:28px}
 #print{display:none}
-
+@media(min-width:1400px){
+  .hero{
+    background-image:linear-gradient(to right,transparent 500px,var(--night) 1000px),url("img/riyadh-hero.png");
+    background-size:100% 100%,auto 100%;
+    background-position:center,left center;
+  }
+}
 @media(max-width:940px){
   .hero{
     background-image:linear-gradient(to bottom,var(--night) 0%,rgba(28,16,55,.95) 37%,rgba(28,16,55,0) 78%),url("img/riyadh-hero.png");
